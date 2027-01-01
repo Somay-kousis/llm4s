@@ -134,7 +134,7 @@ to 17), `TraceEvent.ToolExecuted` (6 to 8), `TraceEvent.EmbeddingUsageRecorded` 
 (4 to 5), `ToolQuestion` (2 to 3), `ToolQuestionRequest` (7 to 8), `SweepPolicy` (3 to 4), `ThreadQuery` (7 to 9), `AgentInput` (3 to 4), `QueueEntry` (19 to 23),
 `TakeRequest` (4 to 5), `RunQueueSettings` (3 to 5), `Submission` (8 to 12), `WorkerSettings` (9 to 12),
 `PostgresCheckpointerConfig` (4 to 5), `JevConfig` (6 to 7), `AwsSecretsManagerSettings` (8 to 10), `VaultSettings` (9
-to 12), `GraphQAConfig` (7 to 15), `GraphRAGConfig` (7 to 10), `MCPTool` (4 to 5), `MCPServerConfig` (4 to 7),
+to 12), `GraphQAConfig` (7 to 15), `GraphRAGConfig` (7 to 10), `MCPTool` (4 to 5), `MCPServerConfig` (4 to 8),
 `MCPServerOptions` (6 to 11), `StdioTransport` (2 to 5), `SSETransport` (2 to 3), `StreamableHTTPTransport` (2 to 3),
 `GeneratedImage` (8 to 10), `ImageRateLimitError` (1 to 2), `BraveSearchToolConfig` (4 to 5),
 `DuckDuckGoSearchToolConfig` (1 to 4), `ExaSearchToolConfig` (5 to 6), image generation's `OpenAIConfig`, `HuggingFaceConfig`,
