@@ -46,8 +46,9 @@ import scala.concurrent.duration._
  *                       and starts with a note of its whole length; a structured result becomes the text of its JSON,
  *                       cut. A value below 1 leaves only the note. [[MCPServerConfig.DefaultMaxResultChars]] by
  *                       default, which most models' context cannot hold: set it lower for an agent that does not keep
- *                       large results out of the conversation some other way. What the application reads itself with
- *                       [[MCPClient.readResource]] is not cut
+ *                       large results out of the conversation some other way. An application that runs a tool itself, with
+ *                       [[MCPToolRegistry.execute]] or a [[MCPClient.getTools]] function, gets the cut result too;
+ *                       what it reads with [[MCPClient.readResource]] is not cut
  */
 case class MCPServerConfig(
   name: String,

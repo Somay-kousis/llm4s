@@ -322,7 +322,9 @@ object MCPServersConfigLoader {
           text(v)
             .flatMap(_.trim.toIntOption)
             .filter(_ > 0)
-            .fold[Checked[Int]](problem("maxResultChars", s"must be a whole number from 1 to ${Int.MaxValue}"))(
+            .fold[Checked[Int]](
+              problem("maxResultChars", s"must be a whole number from 1 to ${Int.MaxValue}, in digits")
+            )(
               Right(_)
             )
       }

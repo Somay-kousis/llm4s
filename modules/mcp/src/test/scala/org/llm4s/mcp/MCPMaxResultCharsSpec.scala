@@ -161,6 +161,18 @@ class MCPMaxResultCharsSpec extends AnyFlatSpec with Matchers with EitherValues 
     refused.length should be < 400
   }
 
+  it should "still read a resource that a tool linked to after the cut" in {
+    val server = new Server
+    val link   = ujson.Obj("type" -> "resource_link", "uri" -> "doc://late", "name" -> "late")
+    server.called.set(Right(ujson.Obj("content" -> ujson.Arr(block("x" * 200), link))))
+    server.resource.set("late text")
+    val r = registry(server, docs.withMaxResultChars(100))
+    (r.execute(ToolCallRequest("docs_find", ujson.Obj())).value.str should not).include("doc://late")
+    r.execute(ToolCallRequest("docs_read_resource", ujson.Obj("uri" -> "doc://late"))).value shouldBe ujson.Str(
+      "late text"
+    )
+  }
+
   it should "be bounded when nothing is set" in {
     val server = new Server
     server.resource.set("r" * 5000000)

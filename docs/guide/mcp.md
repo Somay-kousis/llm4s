@@ -390,7 +390,8 @@ val limited = new MCPToolRegistry(Seq(logs))
 ```
 
 A longer result is cut, and starts with a note such as `[cut at 40000 characters: the whole result has 5000000]`. A structured
-result over the limit becomes the text of its JSON, cut. What your application reads itself with `readResource` is whole.
+result over the limit becomes the text of its JSON, cut. A tool that your application runs itself, with
+`MCPToolRegistry.execute`, gives the cut result too. What it reads with `readResource` is whole.
 
 The default is 1,048,576 characters, more than most models' context holds. Which to use depends on the agent:
 
